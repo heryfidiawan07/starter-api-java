@@ -1,0 +1,63 @@
+server:
+  port: ${APP_PORT:8080}
+
+app:
+  env: ${APP_ENV:development}
+  url: ${APP_URL:http://localhost:8080}
+
+db:
+  driver: ${DB_DRIVER:mysql}
+  host: ${DB_HOST:127.0.0.1}
+  port: ${DB_PORT:3306}
+  user: ${DB_USER:root}
+  pass: ${DB_PASS:}
+  name: ${DB_NAME:starter_db}
+  sslmode: ${DB_SSLMODE:disable}
+
+jwt:
+  secret: ${JWT_SECRET:default-secret-change-this}
+  access-expire: ${JWT_ACCESS_EXPIRE:15}
+  refresh-expire: ${JWT_REFRESH_EXPIRE:10080}
+
+spring:
+  mail:
+    host: ${MAIL_HOST:smtp.mailtrap.io}
+    port: ${MAIL_PORT:587}
+    username: ${MAIL_USER:}
+    password: ${MAIL_PASS:}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+  servlet:
+    multipart:
+      max-file-size: 2MB
+      max-request-size: 5MB
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+
+mail:
+  from: ${MAIL_FROM:noreply@example.com}
+  from-name: ${MAIL_FROM_NAME:Starter API}
+
+google:
+  client-id: ${GOOGLE_CLIENT_ID:}
+  client-secret: ${GOOGLE_CLIENT_SECRET:}
+
+facebook:
+  client-id: ${FACEBOOK_CLIENT_ID:}
+  client-secret: ${FACEBOOK_CLIENT_SECRET:}
+
+storage:
+  path: ${STORAGE_PATH:./storage/photos}
+  url: ${STORAGE_URL:http://localhost:8080/storage/photos}
+
+email:
+  verification-required: ${EMAIL_VERIFICATION_REQUIRED:true}
+
+reset-token:
+  expire: ${RESET_TOKEN_EXPIRE:60}
