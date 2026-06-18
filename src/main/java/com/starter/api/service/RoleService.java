@@ -30,6 +30,10 @@ public class RoleService {
         return roleRepository.findAllWithSearch(q, pageable);
     }
 
+    public List<Role> findAllList() {
+        return roleRepository.findAll();
+    }
+
     public Role findById(String id) {
         return roleRepository.findById(id)
                 .orElseThrow(() -> new NoSuchElementException("Role not found"));
