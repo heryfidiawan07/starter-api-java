@@ -57,7 +57,8 @@ public class SecurityConfig {
                     "/api/v1/auth/reset-password",
                     "/api/v1/auth/verify-email",
                     "/api/v1/auth/oauth/google",
-                    "/api/v1/auth/oauth/facebook"
+                    "/api/v1/auth/oauth/facebook",
+                    "/api/v1/config"
                 ).permitAll()
                 .anyRequest().authenticated()
             )
