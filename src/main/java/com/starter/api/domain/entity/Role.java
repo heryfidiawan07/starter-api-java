@@ -1,6 +1,7 @@
 package com.starter.api.domain.entity;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -58,5 +59,64 @@ public class Role {
     @PreUpdate
     void onUpdate() {
         this.updatedAt = LocalDateTime.now();
+    }
+
+    @Transient
+    private List<java.util.Map<String, Object>> menus;
+
+    @Transient
+    
+    @PostLoad
+    public void buildPermissionTree() {
+        this.permissions = new ArrayList<>();
+        if (this.rawPermissions == null || this.rawPermissions.isEmpty()) {
+            return;
+        }
+
+        Map<UUID, PermissionNode> nodeMap = new HashMap<>();
+
+        for (Permission p : this.rawPermissions) {
+            if ("category".equals(p.getType()) || "menu".equals(p.getType())) {
+                PermissionNode node = new PermissionNode(
+                    p.getId(),
+                    p.getLabel(),
+                    p.getName(),
+                    p.getType(),
+                    p.getIcon(),
+                    p.getRoute(),
+                    new ArrayList<>(),
+                    new ArrayList<>()
+                );
+                nodeMap.put(p.getId(), node);
+            }
+        }
+
+        for (Permission p : this.rawPermissions) {
+            if ("category".equals(p.getType())) {
+                PermissionNode node = nodeMap.get(p.getId());
+                if (node != null) {
+                    this.permissions.add(node);
+                }
+            } else if ("menu".equals(p.getType())) {
+                if (p.getParentId() != null) {
+                    PermissionNode parent = nodeMap.get(p.getParentId());
+                    PermissionNode node = nodeMap.get(p.getId());
+                    if (parent != null && node != null) {
+                        parent.getChildren().add(node);
+                    }
+                }
+            } else if ("action".equals(p.getType())) {
+                if (p.getParentId() != null) {
+                    PermissionNode parent = nodeMap.get(p.getParentId());
+                    if (parent != null) {
+                        parent.getActions().add(new PermissionAction(
+                            p.getId(),
+                            p.getName(),
+                            p.getLabel()
+                        ));
+                    }
+                }
+            }
+        }
     }
 }

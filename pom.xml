@@ -12,9 +12,9 @@
     </parent>
 
     <groupId>com.starter</groupId>
-    <artifactId>starter-api-java</artifactId>
+    <artifactId>fid-starter-api</artifactId>
     <version>1.0.0</version>
-    <name>starter-api-java</name>
+    <name>fid-starter-api</name>
     <description>Starter API — Java Spring Boot</description>
 
     <properties>
