@@ -28,6 +28,7 @@ public class UserService {
     private final BCryptPasswordEncoder passwordEncoder = new BCryptPasswordEncoder();
 
     public Page<User> findAll(String search, int page, int perPage) {
+        if (perPage > 100) perPage = 100;
         PageRequest pageable = PageRequest.of(page - 1, perPage);
         String q = (search != null && !search.isBlank()) ? search : null;
         return userRepository.findAllWithSearch(q, pageable);

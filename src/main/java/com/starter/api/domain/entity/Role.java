@@ -12,6 +12,8 @@ import org.hibernate.annotations.SQLRestriction;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.UUID;
 
 @Entity
@@ -37,8 +39,8 @@ public class Role {
         joinColumns = @JoinColumn(name = "role_id"),
         inverseJoinColumns = @JoinColumn(name = "permission_id")
     )
-    @JsonInclude(JsonInclude.Include.NON_EMPTY)
-    private List<Permission> permissions = new ArrayList<>();
+    @JsonIgnore
+    private List<Permission> rawPermissions = new ArrayList<>();
 
     @Column(name = "created_at", updatable = false)
     private LocalDateTime createdAt;
@@ -65,6 +67,7 @@ public class Role {
     private List<java.util.Map<String, Object>> menus;
 
     @Transient
+    private List<PermissionNode> permissions = new ArrayList<>();
     
     @PostLoad
     public void buildPermissionTree() {
@@ -73,7 +76,7 @@ public class Role {
             return;
         }
 
-        Map<UUID, PermissionNode> nodeMap = new HashMap<>();
+        Map<String, PermissionNode> nodeMap = new HashMap<>();
 
         for (Permission p : this.rawPermissions) {
             if ("category".equals(p.getType()) || "menu".equals(p.getType())) {

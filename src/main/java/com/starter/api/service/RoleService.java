@@ -25,6 +25,7 @@ public class RoleService {
     private final UserRepository userRepository;
 
     public Page<Role> findAll(String search, int page, int perPage) {
+        if (perPage > 100) perPage = 100;
         PageRequest pageable = PageRequest.of(page - 1, perPage);
         String q = (search != null && !search.isBlank()) ? search : null;
         return roleRepository.findAllWithSearch(q, pageable);
@@ -49,7 +50,7 @@ public class RoleService {
         role.setDescription(req.getDescription());
         if (req.getPermissionIds() != null && !req.getPermissionIds().isEmpty()) {
             List<Permission> perms = permissionRepository.findAllById(req.getPermissionIds());
-            role.setPermissions(perms);
+            role.setRawPermissions(perms);
         }
         return roleRepository.save(role);
     }
@@ -68,7 +69,7 @@ public class RoleService {
         }
         if (req.getPermissionIds() != null) {
             List<Permission> perms = permissionRepository.findAllById(req.getPermissionIds());
-            role.setPermissions(perms);
+            role.setRawPermissions(perms);
         }
         return roleRepository.save(role);
     }
